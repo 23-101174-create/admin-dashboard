@@ -1,0 +1,33 @@
+.private {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  min-height: 100svh;
+  padding: 24px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.private-star {
+  width: 44px;
+  color: var(--milkshake);
+  animation: private-star 0.8s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.private button {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--milkshake);
+  color: var(--bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@keyframes private-star {
+  from {
+    transform: rotate(-90deg) scale(0);
+  }
+}

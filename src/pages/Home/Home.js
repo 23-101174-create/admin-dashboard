@@ -1,9 +1,11 @@
 import Logo from "../../components/Logo/Logo";
+import useAuth from "../../hooks/useAuth";
 import useQuery from "../../hooks/useQuery";
 import { countProjects } from "../../data/projects";
 import "./Home.css";
 
 function Home() {
+  const { leave } = useAuth();
   const { status, data, retry } = useQuery(countProjects);
 
   return (
@@ -20,6 +22,9 @@ function Home() {
           Try again
         </button>
       )}
+      <button type="button" onClick={leave}>
+        Log out
+      </button>
     </main>
   );
 }
