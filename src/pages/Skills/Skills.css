@@ -1,0 +1,183 @@
+.skill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 32px 28px;
+  align-items: start;
+}
+
+.skill-groups section {
+  min-width: 0;
+  animation: skill-in 0.7s var(--ease) backwards;
+}
+
+.skill-groups section:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.skill-groups section:nth-child(n + 3) {
+  animation-delay: 0.16s;
+}
+
+.skill-groups h2,
+.tool-group h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.skill-groups h2 {
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--bg);
+  font-size: 24px;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 54px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.skill > span {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.skill .grip {
+  width: 28px;
+  color: var(--edge);
+}
+
+.skill .icon-button,
+.tool .icon-button {
+  width: 36px;
+  height: 36px;
+}
+
+.skill .icon-button svg,
+.tool .icon-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tool-group {
+  display: grid;
+  gap: 14px;
+}
+
+.tool-group h2 {
+  font-size: 28px;
+}
+
+.tool-group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--field);
+  transition: border-color 0.25s;
+}
+
+.tool:hover {
+  border-color: var(--milkshake);
+}
+
+.tool-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  color: var(--bg);
+  transition: transform 0.5s var(--ease);
+}
+
+.tool-icon img,
+.tool-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tool:hover .tool-icon {
+  transform: rotate(-10deg) scale(1.15);
+}
+
+.tool h3 {
+  margin-top: 14px;
+}
+
+.tool p {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.tool-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tool-actions .icon-button:nth-child(3) {
+  margin-left: auto;
+}
+
+.tool-logo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.tool-logo .tool-icon {
+  width: 52px;
+  height: 52px;
+}
+
+.dialog .tool-choose {
+  font-size: 16px;
+}
+
+.tool-choose:focus-within {
+  outline: 3px solid var(--smoothie);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .skill-bar .tabs {
+    width: 100%;
+  }
+
+  .skill-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-group ul {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  }
+}
+
+@keyframes skill-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}

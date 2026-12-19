@@ -35,7 +35,7 @@ async function getOverview() {
     totals: [
       { name: "Categories", count: categories.length, path: "/categories" },
       { name: "Skills", count: skills, path: "/skills" },
-      { name: "Tools", count: tools, path: "/skills" },
+      { name: "Tools", count: tools, path: "/skills?show=tools" },
       { name: "Services", count: services, path: "/services" },
     ],
     recent: [...projects]

@@ -9,6 +9,7 @@ import useAuth from "./hooks/useAuth";
 import Categories from "./pages/Categories/Categories";
 import Login from "./pages/Login/Login";
 import Overview from "./pages/Overview/Overview";
+import Skills from "./pages/Skills/Skills";
 import Soon from "./pages/Soon/Soon";
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
             <Route path="/" element={<Overview />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/categories/new" element={<Categories />} />
+            <Route path="/skills" element={<Skills />} />
             {pages.filter(({ ready }) => !ready).map(({ path, name }) => (
               <Route key={path} path={`${path}/*`} element={<Soon title={name} />} />
             ))}
