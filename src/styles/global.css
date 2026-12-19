@@ -7,6 +7,12 @@
   --smoothie: #741e31;
   --soft: #75505b;
   --alert: #a3122f;
+  --paper: #fbf1f1;
+  --blush: #f8e6ed;
+  --line: #e9c2d3;
+  --edge: #bf8ea0;
+  --field: #fffafb;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --font-display: "Anton", sans-serif;
   --font-body: "Archivo", sans-serif;
 }

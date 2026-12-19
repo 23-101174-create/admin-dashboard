@@ -1,0 +1,25 @@
+.roll {
+  display: inline-flex;
+}
+
+.roll-digit {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.roll-size {
+  visibility: hidden;
+}
+
+.roll-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.roll-strip > span {
+  display: block;
+  text-align: center;
+}

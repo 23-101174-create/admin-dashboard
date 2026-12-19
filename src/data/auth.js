@@ -17,6 +17,14 @@ export async function getAdmin() {
   return null;
 }
 
+export async function getAdminName() {
+  const { data } = await supabase.auth.getSession();
+  const { user } = data.session;
+  const { data: admin, error } = await supabase.from("admins").select("full_name").eq("id", user.id).maybeSingle();
+  if (error) throw error;
+  return admin?.full_name || user.email;
+}
+
 export async function logIn(email, password) {
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 

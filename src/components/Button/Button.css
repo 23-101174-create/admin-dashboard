@@ -1,0 +1,50 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--bg);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    background 0.2s;
+}
+
+.button svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.45s var(--ease);
+}
+
+.button.primary {
+  background: var(--smoothie);
+  color: var(--warm);
+}
+
+.button.second {
+  background: var(--milkshake);
+  color: var(--bg);
+}
+
+.button:hover {
+  box-shadow: 6px 6px 0 var(--bg);
+  transform: translate(-2px, -2px);
+}
+
+.button:hover svg {
+  transform: rotate(90deg);
+}
+
+.button:active {
+  box-shadow: 0 0 0 var(--bg);
+  transform: translate(4px, 4px);
+}

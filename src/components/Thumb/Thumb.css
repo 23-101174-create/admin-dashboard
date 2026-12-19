@@ -1,0 +1,18 @@
+.thumb {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--milkshake);
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-star {
+  width: 22px;
+  color: var(--smoothie);
+}

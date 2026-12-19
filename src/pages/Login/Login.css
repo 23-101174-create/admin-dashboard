@@ -1,5 +1,4 @@
 .login {
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   min-height: 100svh;
   overflow: hidden;
