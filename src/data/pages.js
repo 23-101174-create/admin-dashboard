@@ -15,7 +15,7 @@ const pages = [
   { path: "/projects", name: "Projects", icon: LuFolderOpen },
   { path: "/categories", name: "Categories", icon: LuShapes, ready: true },
   { path: "/skills", name: "Skills & Tools", icon: LuPenTool, ready: true },
-  { path: "/services", name: "Services", icon: LuBriefcase },
+  { path: "/services", name: "Services", icon: LuBriefcase, ready: true },
   { path: "/education", name: "Education", icon: LuGraduationCap },
   { path: "/experience", name: "Work Experience", icon: LuIdCard },
   { path: "/messages", name: "Contact Messages", icon: LuMail },

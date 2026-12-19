@@ -1,0 +1,77 @@
+.tags {
+  border: 0;
+}
+
+.tags legend {
+  margin-bottom: 7px;
+}
+
+.tags ul,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.tags li,
+.chips li {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  max-width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tags li {
+  padding-left: 13px;
+}
+
+.chips li {
+  padding: 0 13px;
+}
+
+.tags button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 37px;
+  border: 0;
+  background: none;
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.tags button:hover {
+  color: var(--alert);
+}
+
+.tags .tags-new {
+  border-style: dashed;
+  border-color: var(--edge);
+}
+
+.tags .tags-new:focus-within {
+  border-color: var(--smoothie);
+  box-shadow: 0 0 0 3px var(--milkshake);
+}
+
+.tags-new input {
+  width: 170px;
+  min-width: 0;
+  height: 37px;
+  border: 0;
+  background: none;
+  color: var(--bg);
+  outline: 0;
+}
+
+.tags-new input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}

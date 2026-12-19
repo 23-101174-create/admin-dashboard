@@ -1,0 +1,29 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status i {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--smoothie);
+  border-radius: 50%;
+  background: var(--smoothie);
+}
+
+.status.draft {
+  color: var(--soft);
+}
+
+.status.draft i {
+  background: none;
+}
+
+.status.done i {
+  border-color: var(--bg);
+  background: var(--milkshake);
+}

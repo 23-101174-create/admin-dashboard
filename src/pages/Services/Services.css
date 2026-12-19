@@ -1,0 +1,142 @@
+.services {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.service-names {
+  flex: none;
+  width: 420px;
+}
+
+.service-names > li {
+  display: flex;
+  align-items: center;
+}
+
+.service-names .grip {
+  position: absolute;
+  z-index: 1;
+  left: 8px;
+}
+
+.service-names li:has([aria-pressed="true"]) .grip {
+  color: var(--cream);
+}
+
+.service-name {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-height: 70px;
+  padding: 14px 18px 14px 46px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--bg);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.service-name span {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: var(--smoothie);
+}
+
+.service-name b {
+  position: relative;
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition: transform 0.4s var(--ease);
+}
+
+.service-name svg {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.service-name:hover b {
+  transform: translateX(6px);
+}
+
+.service-name:hover {
+  color: var(--smoothie);
+}
+
+.service-name[aria-pressed="true"] {
+  color: var(--cream);
+}
+
+.service-panel {
+  flex: 1;
+  min-width: 0;
+  scroll-margin-top: 90px;
+}
+
+.service-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: service-in 0.5s var(--ease);
+}
+
+.service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 4px;
+}
+
+@media (max-width: 1250px) {
+  .service-names {
+    width: 340px;
+  }
+
+  .services {
+    gap: 28px;
+  }
+
+  .service-name b {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .services {
+    flex-direction: column;
+  }
+
+  .service-names,
+  .service-panel {
+    flex: none;
+    width: 100%;
+  }
+
+  .service-name {
+    min-height: 60px;
+  }
+}
+
+@media (max-width: 640px) {
+  .service-actions {
+    flex-direction: column;
+  }
+}
+
+@keyframes service-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
