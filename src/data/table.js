@@ -31,7 +31,7 @@ export function placeRow(rows, row, place) {
 
 export function explain(error) {
   if (error?.code === "23505") return "This name or address is already used. Choose another one.";
-  if (error?.code === "23503") return "Something else on the website still uses this.";
+  if (error?.code === "23503" || error?.code === "23001") return "Something else on the website still uses this.";
   if (error?.code === "42501" || error?.code === "PGRST116") return "Nothing was saved. Log in again and retry.";
   if (error?.code === "23514" || error?.code === "22001") return "Supabase didn't accept one of the values. Check the form.";
   return "Supabase didn't answer. Check your connection and try again.";

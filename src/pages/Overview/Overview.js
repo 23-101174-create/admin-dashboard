@@ -31,7 +31,7 @@ function Loading() {
 }
 
 function Content({ data }) {
-  const { projects, featured, categories, totals, recent, unread } = data;
+  const { projects, drafts, categories, totals, recent, unread } = data;
 
   return (
     <>
@@ -41,7 +41,7 @@ function Content({ data }) {
           <p className="over-number">
             <Roll value={projects} delay={0.15} />
           </p>
-          <p>{featured} of them featured</p>
+          <p>{drafts ? `${projects - drafts} published, ${drafts} ${drafts === 1 ? "draft" : "drafts"}` : "All of them published"}</p>
         </section>
         <ByCategory categories={categories} />
       </div>
@@ -76,7 +76,7 @@ function Content({ data }) {
                   <p>{category}</p>
                 </div>
                 <time dateTime={updated_at}>{day(updated_at)}</time>
-                <IconButton icon={LuPencil} label={`Edit ${title}`} to={`/projects/${slug}`} />
+                <IconButton icon={LuPencil} label={`Edit ${title}`} to={`/projects/${slug}/edit`} />
               </li>
             ))}
           </ul>

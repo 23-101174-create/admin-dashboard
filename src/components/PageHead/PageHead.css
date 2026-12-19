@@ -14,11 +14,30 @@
   font-weight: 400;
   line-height: 1.14;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .head h1 span {
   display: block;
   animation: head-rise 0.8s var(--ease) backwards;
+}
+
+.head-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  color: var(--smoothie);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.head-back svg {
+  transition: transform 0.35s var(--ease);
+}
+
+.head-back:hover svg {
+  transform: translateX(-5px);
 }
 
 .head p {
@@ -29,6 +48,7 @@
 
 .head-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   padding: 0 4px 4px 0;
 }

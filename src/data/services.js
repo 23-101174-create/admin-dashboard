@@ -16,7 +16,7 @@ export async function getServices() {
   return { services, categories };
 }
 
-export async function saveService(services, { id, name, description, deliverables, category_id, link_label, link_url }) {
+export async function saveService(services, { id, name, description, deliverables, category_id, link_label, link_url, status }) {
   const old = services.find((service) => service.id === id);
   const values = {
     name: name.trim(),
@@ -25,6 +25,7 @@ export async function saveService(services, { id, name, description, deliverable
     category_id: Number(category_id) || null,
     link_label: clean(link_label),
     link_url: clean(link_url),
+    status,
   };
   if (old?.name !== values.name) values.title_lines = inLines(values.name);
   if (old) return updateRow("services", id, values);

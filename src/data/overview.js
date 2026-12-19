@@ -14,7 +14,7 @@ async function getOverview() {
     read(
       supabase
         .from("projects")
-        .select("id, title, slug, category_id, thumbnail_url, is_featured, updated_at")
+        .select("id, title, slug, category_id, thumbnail_url, status, updated_at")
         .order("display_order"),
     ),
     total("skills"),
@@ -27,7 +27,7 @@ async function getOverview() {
 
   return {
     projects: projects.length,
-    featured: projects.filter((project) => project.is_featured).length,
+    drafts: projects.filter((project) => project.status === "draft").length,
     categories: categories.map((category) => ({
       ...category,
       projects: projects.filter((project) => project.category_id === category.id),

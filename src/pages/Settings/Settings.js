@@ -4,6 +4,7 @@ import Button from "../../components/Button/Button";
 import Field from "../../components/Field/Field";
 import Failed from "../../components/Notice/Failed";
 import Waiting from "../../components/Notice/Waiting";
+import Part from "../../components/Part/Part";
 import PageHead from "../../components/PageHead/PageHead";
 import { getProfile, saveProfile } from "../../data/profile";
 import { isEmail, isLink } from "../../data/text";
@@ -18,15 +19,6 @@ import "./Settings.css";
 
 const parts = ["Profile", "Contact", "Resume", "Social links", "Account"];
 const idOf = (part) => part.toLowerCase().replace(" ", "-");
-
-function Part({ name, children }) {
-  return (
-    <section className="part" id={idOf(name)} aria-labelledby={`${idOf(name)}-title`}>
-      <h2 id={`${idOf(name)}-title`}>{name}</h2>
-      <div>{children}</div>
-    </section>
-  );
-}
 
 function SettingsForm({ data, refresh }) {
   const { leave } = useAuth();
@@ -89,7 +81,7 @@ function SettingsForm({ data, refresh }) {
             ))}
           </nav>
           <div className="set-parts">
-            <Part name="Profile">
+            <Part id="profile" title="Profile">
               <div className="two">
                 <Field label="Name" maxLength={80} autoComplete="name" {...form.field("full_name")} />
                 <Field label="Title" maxLength={80} {...form.field("title")} />
@@ -98,7 +90,7 @@ function SettingsForm({ data, refresh }) {
               <Field as="textarea" label="About me" maxLength={1200} {...form.field("bio")} />
               <Field as="textarea" label="My goal" maxLength={800} {...form.field("goal")} />
             </Part>
-            <Part name="Contact">
+            <Part id="contact" title="Contact">
               <div className="two">
                 <Field label="Email" type="email" maxLength={120} {...form.field("email")} />
                 <Field label="Phone" type="tel" optional maxLength={40} {...form.field("phone")} />
@@ -106,19 +98,19 @@ function SettingsForm({ data, refresh }) {
                 <Field label="University" optional maxLength={120} {...form.field("university")} />
               </div>
             </Part>
-            <Part name="Resume">
+            <Part id="resume" title="Resume">
               <Field as="textarea" label="Page introduction" maxLength={400} {...form.field("resume_intro")} />
               <Field as="textarea" label="Summary" maxLength={800} {...form.field("resume_summary")} />
               <Cv url={data.cv} onSaved={refresh} />
             </Part>
-            <Part name="Social links">
+            <Part id="social-links" title="Social links">
               <div className="two">
                 {data.names.map((name) => (
                   <Field key={name} label={name} optional type="url" placeholder="https://" maxLength={300} {...form.field(name)} />
                 ))}
               </div>
             </Part>
-            <Part name="Account">
+            <Part id="account" title="Account">
               <div className="set-line">
                 <div>
                   <h3>Password</h3>

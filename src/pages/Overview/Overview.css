@@ -99,6 +99,17 @@
   transition: transform 0.35s var(--ease);
 }
 
+.over-row .draft {
+  padding: 3px;
+  outline: 2px dashed var(--smoothie);
+  outline-offset: -2px;
+}
+
+.over-row .draft .thumb {
+  width: calc(clamp(46px, 4.4vw, 78px) - 6px);
+  opacity: 0.6;
+}
+
 .over-row .thumb {
   width: clamp(46px, 4.4vw, 78px);
   aspect-ratio: 4 / 3;
@@ -378,7 +389,8 @@
     grid-template-columns: repeat(7, 1fr);
   }
 
-  .over-row .thumb {
+  .over-row .thumb,
+  .over-row .draft .thumb {
     width: 100%;
     border-radius: 5px;
   }

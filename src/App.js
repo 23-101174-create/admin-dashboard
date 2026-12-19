@@ -11,6 +11,9 @@ import Education from "./pages/Education/Education";
 import Experience from "./pages/Experience/Experience";
 import Login from "./pages/Login/Login";
 import Overview from "./pages/Overview/Overview";
+import ProjectForm from "./pages/Projects/ProjectForm";
+import ProjectPage from "./pages/Projects/ProjectPage";
+import Projects from "./pages/Projects/Projects";
 import Services from "./pages/Services/Services";
 import Settings from "./pages/Settings/Settings";
 import Skills from "./pages/Skills/Skills";
@@ -27,6 +30,10 @@ function App() {
         <Route element={<Private />}>
           <Route element={<Shell />}>
             <Route path="/" element={<Overview />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/new" element={<ProjectForm key="new" />} />
+            <Route path="/projects/:slug" element={<ProjectPage />} />
+            <Route path="/projects/:slug/edit" element={<ProjectForm key="edit" />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/categories/new" element={<Categories />} />
             <Route path="/skills" element={<Skills />} />

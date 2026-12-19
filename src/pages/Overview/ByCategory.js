@@ -6,6 +6,7 @@ import Thumb from "../../components/Thumb/Thumb";
 function ByCategory({ categories }) {
   const still = useReducedMotion();
   const [picked, setPicked] = useState(null);
+  const drafts = categories.some(({ projects }) => projects.some(({ status }) => status === "draft"));
   let order = 0;
 
   return (
@@ -13,14 +14,14 @@ function ByCategory({ categories }) {
       <div className="over-title">
         <h2 id="by-category">By category</h2>
         <p className={`over-picked ${picked ? "on" : ""}`} aria-hidden="true">
-          {picked || "Point at a project to see its name"}
+          {picked || (drafts ? "Dashed ones are drafts" : "Point at a project to see its name")}
         </p>
       </div>
       {categories.map(({ id, name, projects }) => (
         <div className="over-row" key={id}>
           <h3>{name}</h3>
           <ul>
-            {projects.map(({ id: key, title, slug, thumbnail_url }) => {
+            {projects.map(({ id: key, title, slug, status, thumbnail_url }) => {
               const delay = 0.2 + order * 0.025;
               order += 1;
               return (
@@ -31,8 +32,9 @@ function ByCategory({ categories }) {
                   transition={{ type: "spring", stiffness: 320, damping: 22, delay }}
                 >
                   <Link
+                    className={status}
                     to={`/projects/${slug}`}
-                    aria-label={title}
+                    aria-label={status === "draft" ? `${title}, draft` : title}
                     onMouseEnter={() => setPicked(title)}
                     onMouseLeave={() => setPicked(null)}
                     onFocus={() => setPicked(title)}

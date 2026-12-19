@@ -7,7 +7,7 @@ import { isLink, makeSlug } from "../../data/text";
 import useForm from "../../hooks/useForm";
 import useSave from "../../hooks/useSave";
 
-const blank = { name: "", description: "", deliverables: [], category_id: "", link_label: "", link_url: "" };
+const blank = { name: "", description: "", deliverables: [], category_id: "", link_label: "", link_url: "", status: "published" };
 
 function ServiceForm({ services, categories, service, onSaved, onCancel, onDelete }) {
   const { busy, save } = useSave();
@@ -57,14 +57,20 @@ function ServiceForm({ services, categories, service, onSaved, onCancel, onDelet
         error={form.errors.deliverables}
         onChange={(value) => form.set("deliverables", value)}
       />
-      <Field as="select" label="Category" optional {...form.field("category_id")}>
-        <option value="">No category</option>
-        {categories.map(({ id, name }) => (
-          <option key={id} value={id}>
-            {name}
-          </option>
-        ))}
-      </Field>
+      <div className="two">
+        <Field as="select" label="Status" {...form.field("status")}>
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+        </Field>
+        <Field as="select" label="Category" optional {...form.field("category_id")}>
+          <option value="">No category</option>
+          {categories.map(({ id, name }) => (
+            <option key={id} value={id}>
+              {name}
+            </option>
+          ))}
+        </Field>
+      </div>
       <div className="two">
         <Field label="Button text" optional placeholder="View related work" maxLength={40} {...form.field("link_label")} />
         <Field label="Button link" optional placeholder="/projects or https://" maxLength={300} {...form.field("link_url")} />
