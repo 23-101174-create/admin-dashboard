@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { removeUnused } from "../data/projects";
 import { checkFile, imageTypes, removeFiles, uploadFile } from "../data/storage";
 
 const sizeOf = (url) =>
@@ -102,7 +103,7 @@ function useImages(start) {
     const unused = [...gone.current];
     fresh.current.clear();
     gone.current.clear();
-    await removeFiles(unused).catch(() => {});
+    await removeUnused(unused).catch(() => {});
   };
 
   return {

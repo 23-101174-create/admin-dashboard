@@ -70,8 +70,16 @@ export async function saveProject(projects, values, images, tools) {
   await saveOrder("projects", placeRow(projects, row, values.place));
 }
 
+export async function removeUnused(paths) {
+  const own = paths.filter(Boolean);
+  if (!own.length) return;
+  const used = await read(supabase.from("project_images").select("storage_path").in("storage_path", own));
+  const kept = used.map((image) => image.storage_path);
+  await removeFiles(own.filter((path) => !kept.includes(path)));
+}
+
 export async function deleteProject(id) {
   const images = await read(supabase.from("project_images").select("storage_path").eq("project_id", id));
   await deleteRow("projects", id);
-  await removeFiles(images.map((image) => image.storage_path));
+  await removeUnused(images.map((image) => image.storage_path));
 }

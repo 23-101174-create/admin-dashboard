@@ -3,6 +3,7 @@ begin;
 create schema if not exists backup_dashboard;
 revoke all on schema backup_dashboard from public, anon, authenticated;
 create table if not exists backup_dashboard.projects as select * from public.projects;
+create table if not exists backup_dashboard.categories as select * from public.categories;
 create table if not exists backup_dashboard.project_images as select * from public.project_images;
 create table if not exists backup_dashboard.project_tools as select * from public.project_tools;
 create table if not exists backup_dashboard.services as select * from public.services;
@@ -16,6 +17,25 @@ alter table public.projects
 
 alter table public.services
   add column if not exists status text not null default 'published' check (status in ('draft', 'published'));
+
+update public.categories set display_order = case slug
+  when 'branding' then 0 when 'ui-ux-design' then 1 when 'web-design' then 2 else 3 end
+where slug in ('branding', 'ui-ux-design', 'web-design', '3d-modeling-and-art')
+  and exists (select 1 from public.categories where slug = 'ui-ux-design' and display_order = 0)
+  and not exists (select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'contact_messages' and column_name = 'is_resolved');
+
+update public.project_images i set
+  caption = case p.slug when 'mimix' then 'Poster' when 'glass-perfume' then 'Product shot' else 'Studio render' end,
+  is_final = i.is_final or p.slug in ('glass-perfume', 'drone', 'robot')
+from public.projects p
+where p.id = i.project_id and not i.is_cover and i.caption is null and i.image_url = p.image_url;
+
+update public.project_images i set
+  display_order = case when i.caption = 'Poster' then 4 else i.display_order - 1 end
+from public.projects p
+where p.id = i.project_id and p.slug = 'mimix' and i.display_order between 1 and 4
+  and exists (select 1 from public.project_images x where x.project_id = p.id and x.caption = 'Poster' and x.display_order = 1);
 
 alter table public.contact_messages
   add column if not exists is_resolved boolean not null default false;
@@ -96,6 +116,7 @@ begin
     update public.projects set
       category_id = (project ->> 'category_id')::bigint,
       title = project ->> 'title',
+      alt_text = case when title = project ->> 'title' then alt_text else project ->> 'title' end,
       slug = project ->> 'slug',
       short_description = project ->> 'short_description',
       role = project ->> 'role',
