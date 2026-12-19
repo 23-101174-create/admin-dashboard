@@ -1,11 +1,6 @@
 import supabase from "./supabase";
 import { getUnread } from "./messages";
-
-async function read(request) {
-  const { data, error } = await request;
-  if (error) throw error;
-  return data;
-}
+import { read } from "./table";
 
 async function total(table) {
   const { count, error } = await supabase.from(table).select("id", { count: "exact", head: true });

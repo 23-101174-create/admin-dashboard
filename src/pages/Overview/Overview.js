@@ -1,16 +1,16 @@
 import { Link } from "react-router-dom";
 import { LuChevronRight, LuPencil, LuPlus } from "react-icons/lu";
 import Button from "../../components/Button/Button";
+import IconButton from "../../components/IconButton/IconButton";
+import Failed from "../../components/Notice/Failed";
 import PageHead from "../../components/PageHead/PageHead";
 import Roll from "../../components/Roll/Roll";
 import Thumb from "../../components/Thumb/Thumb";
 import getOverview from "../../data/overview";
+import { day } from "../../data/text";
 import useQuery from "../../hooks/useQuery";
 import ByCategory from "./ByCategory";
 import "./Overview.css";
-
-const day = (date, year) =>
-  new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: year ? "numeric" : undefined });
 
 const newMessages = (count) => {
   if (!count) return "No new messages";
@@ -75,10 +75,8 @@ function Content({ data }) {
                   <h3>{title}</h3>
                   <p>{category}</p>
                 </div>
-                <time dateTime={updated_at}>{day(updated_at, true)}</time>
-                <Link className="over-edit" to={`/projects/${slug}`} aria-label={`Edit ${title}`}>
-                  <LuPencil aria-hidden="true" />
-                </Link>
+                <time dateTime={updated_at}>{day(updated_at)}</time>
+                <IconButton icon={LuPencil} label={`Edit ${title}`} to={`/projects/${slug}`} />
               </li>
             ))}
           </ul>
@@ -96,7 +94,7 @@ function Content({ data }) {
               <li key={id}>
                 <Link to="/messages">
                   <h3>{name}</h3>
-                  <time dateTime={created_at}>{day(created_at)}</time>
+                  <time dateTime={created_at}>{day(created_at, false)}</time>
                   <p>{subject || project_type || "No subject"}</p>
                 </Link>
               </li>
@@ -123,13 +121,7 @@ function Overview() {
       </PageHead>
       {status === "loading" && <Loading />}
       {status === "ready" && <Content data={data} />}
-      {status === "error" && (
-        <div className="over-error" role="alert">
-          <h2>The data didn't load</h2>
-          <p>Check your connection and try again.</p>
-          <Button onClick={retry}>Try again</Button>
-        </div>
-      )}
+      {status === "error" && <Failed retry={retry} />}
     </>
   );
 }

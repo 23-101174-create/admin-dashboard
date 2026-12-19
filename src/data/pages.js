@@ -11,9 +11,9 @@ import {
 } from "react-icons/lu";
 
 const pages = [
-  { path: "/", name: "Overview", icon: LuLayoutDashboard },
+  { path: "/", name: "Overview", icon: LuLayoutDashboard, ready: true },
   { path: "/projects", name: "Projects", icon: LuFolderOpen },
-  { path: "/categories", name: "Categories", icon: LuShapes },
+  { path: "/categories", name: "Categories", icon: LuShapes, ready: true },
   { path: "/skills", name: "Skills & Tools", icon: LuPenTool },
   { path: "/services", name: "Services", icon: LuBriefcase },
   { path: "/education", name: "Education", icon: LuGraduationCap },

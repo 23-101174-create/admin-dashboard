@@ -4,8 +4,7 @@
 }
 
 .main .over-top h2,
-.main .over-low h2,
-.main .over-error h2 {
+.main .over-low h2 {
   font-family: var(--font-display);
   font-size: 28px;
   font-weight: 400;
@@ -227,35 +226,6 @@
   font-size: 15px;
 }
 
-.over-edit {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1.5px solid var(--line);
-  border-radius: 10px;
-  background: var(--field);
-  transition:
-    background 0.25s,
-    border-color 0.25s;
-}
-
-.over-edit svg {
-  width: 18px;
-  height: 18px;
-  transition: transform 0.4s var(--ease);
-}
-
-.over-edit:hover {
-  border-color: var(--milkshake);
-  background: var(--milkshake);
-}
-
-.over-edit:hover svg {
-  transform: rotate(-14deg);
-}
-
 .over-inbox li a {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -296,23 +266,6 @@
 
 .over-wait i:nth-child(n + 4) {
   grid-column: 1 / -1;
-}
-
-.over-error {
-  display: grid;
-  flex: 1;
-  place-content: center;
-  justify-items: center;
-  gap: 14px;
-  padding: 60px 0;
-  color: var(--soft);
-  font-size: 18px;
-  text-align: center;
-}
-
-.main .over-error h2 {
-  color: var(--smoothie);
-  font-size: 44px;
 }
 
 @media (hover: hover) {

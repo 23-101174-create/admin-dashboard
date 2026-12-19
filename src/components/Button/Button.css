@@ -48,3 +48,57 @@
   box-shadow: 0 0 0 var(--bg);
   transform: translate(4px, 4px);
 }
+
+.button.quiet,
+.button.danger {
+  box-shadow: none;
+}
+
+.button.quiet {
+  border: 1.5px solid var(--edge);
+  background: var(--field);
+  color: var(--bg);
+}
+
+.button.danger {
+  background: var(--alert);
+  color: #fff;
+}
+
+.button.quiet:hover {
+  background: var(--milkshake);
+  transform: none;
+}
+
+.button.danger:hover {
+  background: #850d25;
+  transform: none;
+}
+
+.button.quiet:hover svg,
+.button.danger:hover svg {
+  transform: rotate(-12deg);
+}
+
+.button:disabled {
+  box-shadow: none;
+  background: var(--sorbet);
+  color: var(--soft);
+  transform: none;
+  cursor: default;
+}
+
+.button-wait {
+  width: 17px;
+  height: 17px;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button-wait 0.7s linear infinite;
+}
+
+@keyframes button-wait {
+  to {
+    transform: rotate(1turn);
+  }
+}

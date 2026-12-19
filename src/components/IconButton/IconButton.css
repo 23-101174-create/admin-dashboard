@@ -1,0 +1,35 @@
+.icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--bg);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+
+.icon-button svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.4s var(--ease);
+}
+
+.icon-button:hover:not(:disabled) {
+  border-color: var(--milkshake);
+  background: var(--milkshake);
+}
+
+.icon-button:hover:not(:disabled) svg {
+  transform: rotate(-14deg) scale(1.1);
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
