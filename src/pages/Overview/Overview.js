@@ -6,6 +6,7 @@ import Failed from "../../components/Notice/Failed";
 import PageHead from "../../components/PageHead/PageHead";
 import Roll from "../../components/Roll/Roll";
 import Thumb from "../../components/Thumb/Thumb";
+import { subjectOf } from "../../data/messages";
 import getOverview from "../../data/overview";
 import { day } from "../../data/text";
 import useQuery from "../../hooks/useQuery";
@@ -90,12 +91,12 @@ function Content({ data }) {
             </Link>
           </div>
           <ul>
-            {unread.messages.map(({ id, name, subject, project_type, created_at }) => (
+            {unread.messages.map(({ id, name, created_at, ...message }) => (
               <li key={id}>
-                <Link to="/messages">
+                <Link to={`/messages?open=${id}`}>
                   <h3>{name}</h3>
                   <time dateTime={created_at}>{day(created_at, false)}</time>
-                  <p>{subject || project_type || "No subject"}</p>
+                  <p>{subjectOf(message)}</p>
                 </Link>
               </li>
             ))}

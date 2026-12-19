@@ -4,12 +4,12 @@ import Private from "./components/Private/Private";
 import Shell from "./components/Shell/Shell";
 import Toast from "./components/Toast/Toast";
 import Unlock from "./components/Unlock/Unlock";
-import pages from "./data/pages";
 import useAuth from "./hooks/useAuth";
 import Categories from "./pages/Categories/Categories";
 import Education from "./pages/Education/Education";
 import Experience from "./pages/Experience/Experience";
 import Login from "./pages/Login/Login";
+import Messages from "./pages/Messages/Messages";
 import Overview from "./pages/Overview/Overview";
 import ProjectForm from "./pages/Projects/ProjectForm";
 import ProjectPage from "./pages/Projects/ProjectPage";
@@ -17,7 +17,6 @@ import Projects from "./pages/Projects/Projects";
 import Services from "./pages/Services/Services";
 import Settings from "./pages/Settings/Settings";
 import Skills from "./pages/Skills/Skills";
-import Soon from "./pages/Soon/Soon";
 
 function App() {
   const { enter } = useAuth();
@@ -41,9 +40,7 @@ function App() {
             <Route path="/education" element={<Education />} />
             <Route path="/experience" element={<Experience />} />
             <Route path="/settings" element={<Settings />} />
-            {pages.filter(({ ready }) => !ready).map(({ path, name }) => (
-              <Route key={path} path={`${path}/*`} element={<Soon title={name} />} />
-            ))}
+            <Route path="/messages" element={<Messages />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

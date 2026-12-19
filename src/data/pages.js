@@ -11,15 +11,15 @@ import {
 } from "react-icons/lu";
 
 const pages = [
-  { path: "/", name: "Overview", icon: LuLayoutDashboard, ready: true },
-  { path: "/projects", name: "Projects", icon: LuFolderOpen, ready: true },
-  { path: "/categories", name: "Categories", icon: LuShapes, ready: true },
-  { path: "/skills", name: "Skills & Tools", icon: LuPenTool, ready: true },
-  { path: "/services", name: "Services", icon: LuBriefcase, ready: true },
-  { path: "/education", name: "Education", icon: LuGraduationCap, ready: true },
-  { path: "/experience", name: "Work Experience", icon: LuIdCard, ready: true },
+  { path: "/", name: "Overview", icon: LuLayoutDashboard },
+  { path: "/projects", name: "Projects", icon: LuFolderOpen },
+  { path: "/categories", name: "Categories", icon: LuShapes },
+  { path: "/skills", name: "Skills & Tools", icon: LuPenTool },
+  { path: "/services", name: "Services", icon: LuBriefcase },
+  { path: "/education", name: "Education", icon: LuGraduationCap },
+  { path: "/experience", name: "Work Experience", icon: LuIdCard },
   { path: "/messages", name: "Contact Messages", icon: LuMail },
-  { path: "/settings", name: "Settings", icon: LuSettings, ready: true },
+  { path: "/settings", name: "Settings", icon: LuSettings },
 ];
 
 export default pages;

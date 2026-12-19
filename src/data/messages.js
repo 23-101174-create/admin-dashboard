@@ -1,4 +1,5 @@
 import supabase from "./supabase";
+import { deleteRow, read, updateRow } from "./table";
 
 export async function countUnread() {
   const { count, error } = await supabase
@@ -19,3 +20,12 @@ export async function getUnread(limit) {
   if (error) throw error;
   return { messages: data, count };
 }
+
+export const getMessages = () =>
+  read(supabase.from("contact_messages").select("*").order("created_at", { ascending: false }).limit(500));
+
+export const changeMessage = (id, values) => updateRow("contact_messages", id, values);
+
+export const deleteMessage = (id) => deleteRow("contact_messages", id);
+
+export const subjectOf = ({ subject, project_type }) => subject || project_type || "No subject";

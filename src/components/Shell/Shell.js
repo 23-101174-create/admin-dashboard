@@ -91,7 +91,7 @@ function Shell() {
       </dialog>
 
       <main className="main" id="main" ref={main} tabIndex={-1}>
-        <Outlet />
+        <Outlet context={{ refreshUnread: unread.refresh }} />
       </main>
     </div>
   );
