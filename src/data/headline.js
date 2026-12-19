@@ -54,7 +54,7 @@ function sideLayout(w, h) {
       drawWord("THE", { x: pad - cap * 0.1, y: row(1), cap, stretch, slant: 9 }),
       drawWord("WORK.", { x: pad, y: row(2), cap, stretch }),
     ],
-    star: { x: w * 0.603, y: h * 0.527, rx: w * 0.556, ry: h * 0.767 },
+    star: { x: w * 0.603, y: h * 0.545, rx: w * 0.42, ry: h * 0.66 },
   };
 }
 
