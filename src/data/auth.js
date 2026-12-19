@@ -63,3 +63,14 @@ export function onLogOut(callback) {
   });
   return () => data.subscription.unsubscribe();
 }
+
+export async function changePassword(current, next) {
+  const { data } = await supabase.auth.getSession();
+  const { error: wrong } = await supabase.auth.signInWithPassword({ email: data.session.user.email, password: current });
+  if (wrong?.code === "invalid_credentials") return "current";
+  if (wrong) throw wrong;
+  const { error } = await supabase.auth.updateUser({ password: next });
+  if (error?.code === "weak_password" || error?.code === "same_password") return error.code;
+  if (error) throw error;
+  return "";
+}

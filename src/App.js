@@ -12,6 +12,7 @@ import Experience from "./pages/Experience/Experience";
 import Login from "./pages/Login/Login";
 import Overview from "./pages/Overview/Overview";
 import Services from "./pages/Services/Services";
+import Settings from "./pages/Settings/Settings";
 import Skills from "./pages/Skills/Skills";
 import Soon from "./pages/Soon/Soon";
 
@@ -32,6 +33,7 @@ function App() {
             <Route path="/services" element={<Services />} />
             <Route path="/education" element={<Education />} />
             <Route path="/experience" element={<Experience />} />
+            <Route path="/settings" element={<Settings />} />
             {pages.filter(({ ready }) => !ready).map(({ path, name }) => (
               <Route key={path} path={`${path}/*`} element={<Soon title={name} />} />
             ))}

@@ -19,7 +19,7 @@ const pages = [
   { path: "/education", name: "Education", icon: LuGraduationCap, ready: true },
   { path: "/experience", name: "Work Experience", icon: LuIdCard, ready: true },
   { path: "/messages", name: "Contact Messages", icon: LuMail },
-  { path: "/settings", name: "Settings", icon: LuSettings },
+  { path: "/settings", name: "Settings", icon: LuSettings, ready: true },
 ];
 
 export default pages;
