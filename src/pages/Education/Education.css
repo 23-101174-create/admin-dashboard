@@ -1,0 +1,147 @@
+.education {
+  display: grid;
+  gap: 28px;
+}
+
+.edu {
+  display: flex;
+  gap: 40px;
+  padding: 34px;
+  border-radius: 20px;
+  background: var(--sorbet);
+  animation: edu-in 0.8s var(--ease);
+}
+
+.edu-year {
+  flex: none;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.edu-year .roll {
+  color: var(--smoothie);
+  font-family: var(--font-display);
+  font-size: 150px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.edu-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.edu-text p {
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.edu h2,
+.course h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.edu h2 {
+  font-size: 32px;
+}
+
+.edu .chips li {
+  border-color: transparent;
+}
+
+.edu-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edu-actions .icon-button {
+  border-color: transparent;
+}
+
+.course h2 {
+  font-size: 28px;
+}
+
+.course-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--bg);
+}
+
+.course > p {
+  padding: 18px 0;
+  color: var(--soft);
+}
+
+.course-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  font-weight: 500;
+}
+
+.course-item > span {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+}
+
+.course-item .grip {
+  color: var(--edge);
+}
+
+@media (max-width: 1250px) {
+  .edu {
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    padding: 26px;
+  }
+
+  .edu-year {
+    flex: 1;
+  }
+
+  .edu-year .roll {
+    display: flex;
+    font-size: 110px;
+  }
+
+  .edu-text {
+    flex: 1 0 100%;
+    order: 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .edu {
+    padding: 20px;
+  }
+
+  .edu-year .roll {
+    font-size: 84px;
+  }
+
+  .edu h2 {
+    font-size: 28px;
+  }
+}
+
+@keyframes edu-in {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}

@@ -1,0 +1,120 @@
+.records {
+  border-top: 2px solid var(--bg);
+}
+
+.record {
+  display: flex;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1.5px solid var(--line);
+  background: var(--paper);
+  animation: record-in 0.7s var(--ease) backwards;
+}
+
+.record:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.record:nth-child(n + 3) {
+  animation-delay: 0.16s;
+}
+
+.record .grip {
+  margin: -2px -14px 0 0;
+  color: var(--edge);
+}
+
+.record-when {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 230px;
+}
+
+.main .record h2,
+.main .record-when h3 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.main .record-when h3 {
+  color: var(--smoothie);
+}
+
+.record-what {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.record-what p,
+.record-points {
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.record-points {
+  padding-left: 20px;
+}
+
+.record-points li::marker {
+  color: var(--smoothie);
+}
+
+.record-actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+@media (max-width: 1250px) {
+  .record {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px 8px;
+  }
+
+  .record .grip {
+    margin: 0;
+  }
+
+  .record-when {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+    width: auto;
+  }
+
+  .record-what {
+    grid-row: 2;
+    grid-column: 2 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .main .record h2,
+  .main .record-when h3 {
+    font-size: 26px;
+  }
+
+  .record-what {
+    grid-column: 1 / -1;
+  }
+}
+
+@keyframes record-in {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
