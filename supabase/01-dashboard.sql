@@ -8,6 +8,12 @@ create table if not exists backup_dashboard.project_images as select * from publ
 create table if not exists backup_dashboard.project_tools as select * from public.project_tools;
 create table if not exists backup_dashboard.services as select * from public.services;
 create table if not exists backup_dashboard.contact_messages as select * from public.contact_messages;
+alter table backup_dashboard.projects enable row level security;
+alter table backup_dashboard.categories enable row level security;
+alter table backup_dashboard.project_images enable row level security;
+alter table backup_dashboard.project_tools enable row level security;
+alter table backup_dashboard.services enable row level security;
+alter table backup_dashboard.contact_messages enable row level security;
 
 alter table public.projects
   add column if not exists status text not null default 'published' check (status in ('draft', 'published')),

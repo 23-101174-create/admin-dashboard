@@ -32,9 +32,15 @@ These ran in Chrome on a local copy of the database that uses the same SQL files
 
 ## On the live project
 
-- [ ] Run `01-dashboard.sql`
-- [ ] Upload the images with `upload-images.mjs` from the portfolio
-- [ ] Log in, add a sample project with an image, edit it, delete it
-- [ ] Send a sample message from the portfolio, read it in the dashboard, delete it
+- [x] Back up every table and the stored files, then restore the backup in an empty database and compare it
+- [x] Run `01-dashboard.sql` in one transaction. All 25 projects, 92 images, 4 categories and 5 services stayed and are published
+- [x] Upload the 99 portfolio files and compare each one with the original
+- [x] Open every page with the real records, also at 390 and 834 wide
+- [x] Add, edit and delete a sample project with images, category, skill, tool, service, education and experience
+- [x] A published sample project shows on the portfolio and a draft doesn't
+- [x] Send a sample message from the portfolio, then read, resolve and delete it in the dashboard
+- [x] A wrong login is refused and every page sends visitors to the login
+- [x] A visitor can't upload files, add records or read `admins`
+- [x] Every original record is the same after the tests
 - [ ] Open `/projects/new` on admin.rawdaehab.com and refresh
 - [ ] Open the dashboard on a real phone

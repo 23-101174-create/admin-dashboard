@@ -46,7 +46,7 @@ To set up the database from zero:
 
 1. SQL Editor: run `supabase/00-portfolio.sql`
 2. Authentication, Users: add the admin user
-3. SQL Editor: run `supabase/00-admin.sql`
+3. SQL Editor: write that email in `supabase/00-admin.sql`, then run it
 4. SQL Editor: run `supabase/01-dashboard.sql`
 5. Authentication, Sign In / Providers, Email: turn off "Allow new users to sign up"
 
