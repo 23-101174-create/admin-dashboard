@@ -1,0 +1,48 @@
+:root {
+  --bg: #2b1717;
+  --cream: #f1edc9;
+  --milkshake: #f6bad6;
+  --sorbet: #f1d3df;
+  --smoothie: #741e31;
+  --font-display: "Anton", sans-serif;
+  --font-body: "Archivo", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--sorbet);
+  font-family: var(--font-body);
+  font-stretch: 85%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--milkshake);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

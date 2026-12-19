@@ -1,0 +1,8 @@
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  fill: var(--sorbet);
+  fill-rule: evenodd;
+}
