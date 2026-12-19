@@ -5,8 +5,8 @@ function panelPath(w, h, mode) {
   const phone = mode.includes("phone");
   const a = phone ? 112 : 158;
   const b = phone ? 84 : 122;
-  const c = mode === "side" ? 156 : 0;
-  const e = mode === "side" ? 92 : 0;
+  const c = mode === "wide" ? 156 : 0;
+  const e = mode === "wide" ? 92 : 0;
   const top = `M0 0H${w - a}C${w - a * 0.6} 0 ${w - a * 0.43} ${b * 0.3} ${w - a * 0.3} ${b * 0.6}C${w - a * 0.2} ${b * 0.82} ${w - a * 0.08} ${b * 0.95} ${w} ${b}V${h}`;
   if (!c) return `${top}H0Z`;
   return `${top}H${c}C${c * 0.6} ${h} ${c * 0.43} ${h - e * 0.3} ${c * 0.3} ${h - e * 0.6}C${c * 0.2} ${h - e * 0.82} ${c * 0.08} ${h - e * 0.95} 0 ${h - e}Z`;

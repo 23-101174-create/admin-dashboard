@@ -365,7 +365,7 @@
 }
 
 @media (max-height: 700px) {
-  .side .login-panel {
+  .wide .login-panel {
     margin-top: 18px;
   }
 }

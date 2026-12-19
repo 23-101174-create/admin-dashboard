@@ -46,7 +46,7 @@ function sideLayout(w, h) {
   const row = (i) => top + i * (cap + gap);
 
   return {
-    mode: "side",
+    mode: "wide",
     pad,
     logo,
     words: [
