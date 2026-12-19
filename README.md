@@ -54,7 +54,7 @@ To set up the database from zero:
 
 ## Put it online
 
-1. `npm run build`
+1. `GENERATE_SOURCEMAP=false npm run build`
 2. Make the subdomain `admin.rawdaehab.com` and open its folder
 3. Upload everything that is inside `build`, with the hidden `.htaccess` file. It keeps pages like `/projects/new` working after a refresh
 4. Supabase, Authentication, URL Configuration: add `https://admin.rawdaehab.com`
